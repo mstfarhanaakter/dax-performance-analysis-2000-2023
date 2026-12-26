@@ -1,47 +1,44 @@
 # German Blue-Chip Stocks & DAX Performance Analysis (2000–2023)
 
-A descriptive Python analysis examining whether German blue-chip stocks rewarded long-term investors from December 1999 to December 2023, and how outcomes depended on entry timing, individual stock selection, and sector behavior across market crises.
+![Project Dashboard Overview](images/readme_dashboard_overview.png)
 
-## Project Structure
+## KPI Summary Dashboard
+
+| Metric | Value | Context / Notes |
+|---|---|---|
+| **DAX Total Return (2000–2023)** | **+140.7%** | From Dec 1999 base to Dec 2023 |
+| **DAX Annualized Return (CAGR)** | **3.7% p.a.** | **8.7% p.a.** from end-2002; **6.3% p.a.** median across entry years 1999–2018 |
+| **DAX Volatility & Max Drawdown** | **20.3% p.a.** / **−68.3%** | Worst peak-to-trough drop in sample |
+| **Full-History Stocks (27 of 40)** | **2.9% p.a.** median | **41%** beat DAX; **26%** had negative CAGR; **−0.26** vol–CAGR correlation |
+| **Rolling 10-Year DAX CAGR** | **7.1% p.a.** median | Range: **−3.1%** to **12.4%** p.a. |
+| **Equal-Weighted Basket CAGR** | **7.0% p.a.** | Illustrative price-series basket; subject to survivorship & weighting effects |
+
+## Visual Breakdown (Embedded Charts)
+
+* **Overview Dashboard:** `images/readme_dashboard_overview.png`
+* **DAX Growth & Drawdown:** `images/cell_18_code10_plot1.png`
+* **Calendar-Year DAX Returns:** `images/cell_19_code11_plot1.png`
+* **Entry-Year CAGR Comparison:** `images/cell_20_code12_plot1.png` and `images/cell_34_code20_plot1.png`
+* **Top & Bottom Stocks & Risk-Return Scatter:** `images/cell_24_code14_plot1.png` and `images/cell_25_code15_plot1.png`
+* **Crisis Sector Returns:** `images/cell_30_code18_plot1.png`
+* **Basket vs. DAX & Rolling 10-Year / Efficiency View:** `images/cell_33_code19_plot1.png` and `images/cell_38_code21_plot1.png`
+
+## Repository Layout
 
 ```text
 dax-performance-analysis/
-├── dax_performance_analysis.ipynb   # Main Jupyter Notebook (analysis + charts)
-├── README.md                        # Project overview and usage instructions
+├── README.md                        # Dashboard summary & project guide
+├── dax_performance_analysis.ipynb   # Full Python notebook
 ├── data/
 │   └── DAX.xlsx                     # Raw Bloomberg Excel export
-└── clean_data/
-    ├── dax_prices_clean.csv         # Cleaned monthly price series (wide format)
-    └── dax_tidy_clean.csv           # Cleaned series-month dataset (tidy format)
+├── clean_data/
+│   ├── dax_prices_clean.csv         # Cleaned monthly price series
+│   └── dax_tidy_clean.csv           # Tidy series-month dataset
+└── images/
+    └── readme_dashboard_overview.png
 ```
 
-## Key Findings
+## Key Methodology & Caveats
 
-* **DAX Index (2000–2023):** +140.7% total return (**3.7% CAGR** p.a.), **20.3%** annualized volatility, and **−68.3%** maximum drawdown.
-* **Entry Timing Matters:** Entering at end-1999 yielded **3.7%** p.a., whereas entering at end-2002 yielded **8.7%** p.a. Across all entry years 1999–2018 (≥5-year horizon), median CAGR was **6.3%**.
-* **Stock Selection:** Among the 27 full-history stocks, median CAGR was **2.9%** vs. **3.7%** for the DAX; only **41%** outperformed the index and **26%** had negative returns.
-* **Risk vs. Return:** Pearson correlation between annualized volatility and CAGR was **−0.26** (no positive link across robustness checks: **−0.42** without Rheinmetall, **−0.11** Spearman rank correlation).
-* **Sectors in Crises:** No single sector consistently outperformed the DAX across all four analyzed crisis windows (Dot-com, Financial Crisis, Covid-19, 2022 shock).
-* **Rolling 10-Year DAX Returns:** Ranged from **−3.1%** to **12.4%** p.a. (median **7.1%** p.a.).
-
-## Tech Stack
-
-* Python 3
-* `pandas`, `numpy`, `matplotlib`, `openpyxl`
-* Jupyter Notebook / JupyterLab
-
-## How to Run
-
-1. Extract this repository folder.
-2. Open the folder in Jupyter Notebook, JupyterLab, or VS Code.
-3. Open `dax_performance_analysis.ipynb`.
-4. Ensure `data/` and `clean_data/` remain next to the notebook.
-5. Run all cells from top to bottom.
-
-## Methodology & Limitations
-
-* **Raw-to-Clean Pipeline:** Raw Bloomberg `PX_LAST` series are extracted from `data/DAX.xlsx`, non-numeric entries are coerced to `NaN` without forward-filling, and cleaned outputs are saved to `clean_data/` before running downstream analysis.
-* **Price-Series Returns:** Dividend/adjustment settings are not independently documented in the Excel workbook, so stock results are interpreted as price-series returns rather than verified total returns.
-* **Survivorship & Weighting Effects:** The equal-weighted stock basket (7.0% CAGR) is not a point-in-time reconstruction of historical DAX constituents and excludes failed/removed firms (e.g., Wirecard).
-* **Descriptive Ratios:** `CAGR / annualized volatility` is a descriptive ratio, not the Sharpe ratio (no risk-free rate is subtracted).
-* **Sector & Crisis Windows:** Sector groupings and crisis start/end windows are project-defined; returns are nominal and before taxes, costs, and inflation.
+* **Pipeline:** Raw `DAX.xlsx` is parsed and cleaned without forward-filling missing values, saved into `clean_data/`, and reloaded for downstream analysis.
+* **Limitations:** Stock returns reflect price series (`PX_LAST`) without verified dividend-adjustment documentation; the equal-weighted basket is not a historical DAX constituent reconstruction; no single sector was safest across every crisis window; results are nominal and descriptive.
